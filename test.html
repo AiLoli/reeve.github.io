@@ -264,7 +264,7 @@
         updateInternalOnInit(eventData) {
           this.creativeData = eventData.args.creativeData;
           this.environmentData = eventData.args.environmentData;
-          this.adParameters = JSON.parse(creativeData.adParameters);
+          this.adParameters = JSON.parse(this.creativeData.adParameters);
           this.clickThroughUrl = this.adParameters.clickThroughUrl;
           this.clickTrackingUrl = this.adParameters.clickTrackingUrl;
           this.imprTrackingUrl = this.adParameters.imprTrackingUrl;
