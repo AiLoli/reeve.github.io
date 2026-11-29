@@ -474,7 +474,17 @@
     </script>
     <script></script>
     <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        font-family: Arial, Helvetica, sans-serif;
+        overflow: hidden;
+        -ms-touch-action: none;
+      }
       .arrow_text_wrap {
+        background: transparent;
         align-items: center;
         bottom: 0.12rem;
         display: flex;
@@ -515,7 +525,7 @@
         z-index: 100;
       }
       .move_text span:before {
-        content: "${swipe}";
+        content: "Swipe to see more";
         position: absolute;
         z-index: -1;
         -webkit-text-stroke: 0.04rem #373737;
@@ -531,43 +541,6 @@
     <script>
       window.expContainerType = "atag";
     </script>
-    <style>
-      .video,
-      .videoWrap {
-        height: 100%;
-        left: 0;
-        position: absolute;
-        top: 0;
-        width: 100%;
-      }
-      .video {
-        object-fit: contain;
-        pointer-events: none;
-      }
-      .progress {
-        background-color: #7e7e7e;
-        bottom: 0;
-        height: 0.4vh;
-        left: 0;
-        pointer-events: none;
-        position: absolute;
-        width: 100%;
-        z-index: 400;
-      }
-      .progressContent {
-        background-color: #379a46;
-        border-radius: 0 0.4vh 0.4vh 0;
-        height: 100%;
-        left: 0;
-        position: absolute;
-        top: 0;
-      }
-      .imgEmptyHidden {
-        bottom: 0.4vh;
-        position: absolute;
-        right: 0;
-      }
-    </style>
     <script>
       class SimidSwipe extends BaseSimidCreative {
         constructor() {
@@ -622,7 +595,7 @@
         class="arrow"
       />
       <div id="arrow_move_text" class="move_text" data-max-width="3rem">
-        <span>${swipe}</span>
+        <span>Swipe to see more</span>
       </div>
       <img
         src="https://aimg.kwcdn.com/upload_aimg/lp/7c666efb-eb82-47c3-97ac-778ee6ae298b.png.slim.png"
