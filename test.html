@@ -285,10 +285,10 @@
             e || (e = "https://www.temu.com"),
             o.stopPropagation && o.stopPropagation(),
             apiGet(e),
-            triggerClick(n));
+            this.triggerClick(n));
         }
         handleNormalClick(o, n, e, t = "0") {
-          handleClick(o, n, e + "&adx_clk_pos=" + t);
+          this.handleClick(o, n, e + "&adx_clk_pos=" + t);
         }
         triggerClick(uri) {
           this.simidProtocol.sendMessage(CreativeMessage.CLICK_THRU, {
@@ -538,6 +538,25 @@
     </style>
   </head>
   <body>
+    <div class="arrow_text_wrap">
+      <img
+        src="https://aimg.kwcdn.com/upload_aimg/lp/09428c0b-253e-4eb6-8549-3f1d3cc78610.png.slim.png"
+        class="arrow"
+      />
+      <div id="arrow_move_text" class="move_text" data-max-width="3rem">
+        <span>Swipe to see more</span>
+      </div>
+      <img
+        src="https://aimg.kwcdn.com/upload_aimg/lp/7c666efb-eb82-47c3-97ac-778ee6ae298b.png.slim.png"
+        class="bottom-slider"
+      />
+    </div>
+    <script>
+      autoScaleText("arrow_move_text");
+    </script>
+    <script>
+      window.ping({ ev: 1 });
+    </script>
     <script>
       class SimidSwipe extends BaseSimidCreative {
         constructor() {
@@ -587,25 +606,6 @@
       }
       const simidSwipe = new SimidSwipe();
       simidSwipe.ready();
-    </script>
-    <div class="arrow_text_wrap">
-      <img
-        src="https://aimg.kwcdn.com/upload_aimg/lp/09428c0b-253e-4eb6-8549-3f1d3cc78610.png.slim.png"
-        class="arrow"
-      />
-      <div id="arrow_move_text" class="move_text" data-max-width="3rem">
-        <span>Swipe to see more</span>
-      </div>
-      <img
-        src="https://aimg.kwcdn.com/upload_aimg/lp/7c666efb-eb82-47c3-97ac-778ee6ae298b.png.slim.png"
-        class="bottom-slider"
-      />
-    </div>
-    <script>
-      autoScaleText("arrow_move_text");
-    </script>
-    <script>
-      window.ping({ ev: 1 });
     </script>
   </body>
 </html>
