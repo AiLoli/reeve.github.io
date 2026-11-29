@@ -539,9 +539,6 @@
   </head>
   <body>
     <script>
-      window.expContainerType = "atag";
-    </script>
-    <script>
       class SimidSwipe extends BaseSimidCreative {
         constructor() {
           super();
@@ -551,6 +548,8 @@
           this.addSwipeActions_();
         }
         addSwipeActions_() {
+          const self = this;
+          
           function getPosition(t) {
             return t.touches && t.touches.length > 0
               ? { x: t.touches[0].clientX, y: t.touches[0].clientY }
@@ -564,18 +563,18 @@
           function onStart(t) {
             window.preventClick = !1;
             var e = getPosition(t);
-            ((this.startX = e.x), (this.startY = e.y));
+            ((self.startX = e.x), (self.startY = e.y));
           }
           function onEnd(t) {
             var e = getPosition(t),
-              n = Math.hypot(e.x - this.startX, e.y - this.startY);
-            ((this.startX = 0),
-              (this.startY = 0),
-              n > this.moveThreshold &&
-                (handleNormalClick(
+              n = Math.hypot(e.x - self.startX, e.y - self.startY);
+            ((self.startX = 0),
+              (self.startY = 0),
+              n > self.moveThreshold &&
+                (self.handleNormalClick(
                   event,
-                  this.clickThroughUrl,
-                  this.clickTrackingUrl,
+                  self.clickThroughUrl,
+                  self.clickTrackingUrl,
                   "2",
                 ),
                 (window.preventClick = !0)));
